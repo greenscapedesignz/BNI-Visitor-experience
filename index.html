@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BNI Visitor Experience: Research & Action Plan</title>
+    
+    <!-- BNI Brand Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* BNI Brand Typography */
+        h1, h2, h3, h4, h5, h6, .nav-brand { font-family: 'Montserrat', sans-serif; }
+
+        /* Essential Chart Container Styling */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        
+        /* Custom Scrollbar for aesthetic */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Smooth tab transition */
+        .tab-content { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Card flip logic via CSS classes triggered by JS */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; transition: transform 0.6s; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bni: {
+                            red: '#CF2030', // Official BNI Red
+                            dark: '#333333', // Official BNI Dark Charcoal
+                            light: '#F3F3F3', // Light Gray
+                            gray: '#777777' // Secondary text
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Open Sans', 'sans-serif'], // BNI Body Font
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-bni-dark font-sans leading-relaxed tracking-wide antialiased">
+
+    <!-- BNI Miracle Watermark - Fully Responsive -->
+    <div class="fixed inset-0 pointer-events-none flex justify-center items-center z-0 overflow-hidden">
+        <span class="text-black opacity-[0.03] nav-brand font-black text-[15vw] sm:text-[12vw] md:text-[10vw] -rotate-45 tracking-widest whitespace-nowrap select-none">
+            BNI MIRACLE
+        </span>
+    </div>
+
+    <!-- Chosen Palette: Warm Neutrals with BNI Red & Amber Accents -->
+    <!-- Application Structure Plan: A single-page dashboard structured chronologically. It begins with the psychological profile of the visitor (NDPPFF), moves into their physical journey through the meeting (visualized via a journey chart), outlines the membership path, and concludes with an interactive, role-based checklist. This flow mimics moving from "understanding the user" to "designing the experience" to "executing the operations." -->
+    <!-- Visualization & Content Choices: 
+         1. NDPPFF: Interactive flip-cards (Goal: Inform/Organize -> Viz: HTML/CSS Flip Cards -> Justification: High density of text made digestible via interaction, NO SVG). 
+         2. Visitor Journey: Line Chart (Goal: Change/Journey mapping -> Viz: Chart.js Line Chart -> Justification: Shows emotional highs/lows over time effectively, canvas-based). 
+         3. Membership Path: Vertical Timeline (Goal: Process flow -> Viz: HTML/Tailwind Timeline -> Justification: Clear step-by-step visual without needing SVG diagrams). 
+         4. Role Checklists: Tabbed Interface (Goal: Organize actionable tasks -> Viz: JS Tabs -> Justification: Prevents scrolling fatigue, contextualizes tasks by role). -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center nav-brand">
+                    <span class="text-2xl font-bold text-bni-red mr-2">&#10026;</span>
+                    <span class="font-bold text-xl text-bni-dark tracking-tight">Visitor Experience <span class="text-bni-red">Plan</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#psychology" class="text-slate-600 hover:text-bni-red transition-colors text-sm font-semibold">Psychology (NDPPFF)</a>
+                    <a href="#expectations" class="text-slate-600 hover:text-bni-red transition-colors text-sm font-semibold">Membership Path</a>
+                    <a href="#journey" class="text-slate-600 hover:text-bni-red transition-colors text-sm font-semibold">Elevated Journey</a>
+                    <a href="#action-plan" class="bg-bni-red text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors text-sm font-semibold shadow-sm">Role Checklists</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="bg-bni-dark text-white py-16 md:py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 tracking-tight leading-tight">Mastering the <span class="text-bni-red">Visitor Experience</span></h1>
+            <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto font-light px-2">
+                A comprehensive research and action plan to understand what visitors truly seek, map their psychological drivers, elevate their journey from entrance to exit, and seamlessly convert them into committed chapter members.
+            </p>
+        </div>
+        <!-- Decorative elements -->
+        <div class="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none" style="background-image: radial-gradient(circle at 20% 50%, #CF2030 0%, transparent 40%), radial-gradient(circle at 80% 90%, #CF2030 0%, transparent 40%);"></div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
+
+        <!-- SECTION 1: Psychology -->
+        <section id="psychology" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <span class="text-bni-red text-5xl mb-4 block">&#129504;</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-bni-dark mb-4">The Visitor Psychology (NDPPFF)</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto px-2">
+                    To elevate the visitor experience, we must first understand what goes on in their minds. Visitors don't just look for "networking"; they are driven by deeper psychological triggers. Click on each card to reveal the hidden drivers of a BNI visitor.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="ndppff-grid">
+                <!-- Cards injected via JS to keep HTML clean and DRY -->
+            </div>
+        </section>
+
+        <!-- SECTION 2: What They Look For & Path to Membership -->
+        <section id="expectations" class="scroll-mt-24 bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-slate-100">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                
+                <div>
+                    <span class="text-bni-red text-5xl mb-4 block">&#128640;</span>
+                    <h2 class="text-3xl font-bold text-bni-dark mb-4">The Path to Membership</h2>
+                    <p class="text-slate-600 mb-6">Understanding the conversion funnel. We must guide the visitor smoothly through these exact steps to turn them into a member.</p>
+                    
+                    <div class="relative border-l-2 border-slate-200 ml-3 space-y-6 pb-4">
+                        <div class="relative pl-6">
+                            <div class="absolute w-4 h-4 bg-bni-red rounded-full -left-[9px] top-1 border-2 border-white"></div>
+                            <h4 class="font-bold text-slate-800">1. The Invitation</h4>
+                            <p class="text-sm text-slate-500">A personal, compelling invite focusing on mutual benefit, not desperation for visitors.</p>
+                        </div>
+                        <div class="relative pl-6">
+                            <div class="absolute w-4 h-4 bg-bni-red rounded-full -left-[9px] top-1 border-2 border-white"></div>
+                            <h4 class="font-bold text-slate-800">2. The Meeting Experience</h4>
+                            <p class="text-sm text-slate-500">Attending the meeting and receiving the "Elevated Journey" (mapped below).</p>
+                        </div>
+                        <div class="relative pl-6">
+                            <div class="absolute w-4 h-4 bg-bni-red rounded-full -left-[9px] top-1 border-2 border-white"></div>
+                            <h4 class="font-bold text-slate-800">3. The Visitor Orientation</h4>
+                            <p class="text-sm text-slate-500">Post-meeting briefing where objections are handled and the application is presented.</p>
+                        </div>
+                        <div class="relative pl-6">
+                            <div class="absolute w-4 h-4 bg-bni-red rounded-full -left-[9px] top-1 border-2 border-white"></div>
+                            <h4 class="font-bold text-slate-800">4. Application & Interview</h4>
+                            <p class="text-sm text-slate-500">Submitting the form, followed by a vetting interview by the Membership Committee.</p>
+                        </div>
+                        <div class="relative pl-6">
+                            <div class="absolute w-4 h-4 bg-bni-red rounded-full -left-[9px] top-1 border-2 border-white"></div>
+                            <h4 class="font-bold text-slate-800">5. Induction</h4>
+                            <p class="text-sm text-slate-500">Formal welcoming into the chapter, receiving the pin, and starting the Member Success Program.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: The Elevated Journey (Chart) -->
+        <section id="journey" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <span class="text-blue-500 text-4xl mb-4 block">&#128200;</span>
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">The Elevated Visitor Journey</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">
+                    A standard meeting creates a flat emotional line. An <em>elevated</em> meeting designs specific touchpoints from entrance to exit to maximize visitor engagement and desire to join. The chart below contrasts a standard experience vs. the designed elevated experience.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <!-- CHART CONTAINER - Strictly adhered to styling requirements -->
+                <div class="chart-container">
+                    <canvas id="journeyChart"></canvas>
+                </div>
+                
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                        <strong class="text-bni-red block mb-1">Phase 1: Arrival & Welcome</strong>
+                        <p class="text-slate-600">Standard: Wandering alone. <br>Elevated: Met at the door by Visitor Host, immediately introduced to a friendly face in a similar industry.</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                        <strong class="text-bni-red block mb-1">Phase 2: The Meeting Core</strong>
+                        <p class="text-slate-600">Standard: Passive listening. <br>Elevated: President specifically acknowledges them. They are given clear instructions on how to present their 60 seconds.</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                        <strong class="text-bni-red block mb-1">Phase 3: The Close (Orientation)</strong>
+                        <p class="text-slate-600">Standard: Rushed handover of an application. <br>Elevated: Structured orientation addressing the NDPPFF, resolving fears, and showing the fantasy ROI.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Actionable Checklist -->
+        <section id="action-plan" class="scroll-mt-24 pb-20">
+            <div class="mb-10 text-center">
+                <span class="text-green-600 text-4xl mb-4 block">&#128203;</span>
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Role Coordinator Checklists</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">
+                    Elevating the experience is a team effort. Select a role below to view the specific, actionable checklist required to execute the elevated visitor journey perfectly.
+                </p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-6">
+                <!-- Tabs Navigation -->
+                <div class="md:w-1/3 flex flex-col space-y-2" id="tabs-nav">
+                    <!-- Buttons injected via JS -->
+                </div>
+
+                <!-- Tabs Content -->
+                <div class="md:w-2/3 bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200" id="tabs-content">
+                    <!-- Content injected via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center text-sm">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p>&copy; 2026 Visitor Experience Architecture Framework. Designed for Chapter Growth & Excellence.</p>
+            <p class="text-slate-500">Made by <span class="font-semibold text-slate-300">Anirban Pal</span>, President BNI Miracle, April-September 2026</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- DATA STRUCTURES ---
+
+        // 1. NDPPFF Data
+        const ndppffData = [
+            { id: 'needs', icon: '&#127919;', title: 'Needs', short: 'What they actively seek out.', details: ['Consistent, high-quality lead flow.', 'A reliable network of trusted professionals.', 'Measurable ROI for their time and money.'] },
+            { id: 'desires', icon: '&#127775;', title: 'Desires', short: 'What they want to achieve emotionally.', details: ['To become the "go-to" expert in their field.', 'Peer recognition and prestige.', 'A predictable, stress-free income stream.'] },
+            { id: 'problems', icon: '&#128300;', title: 'Problems', short: 'The current obstacles they face.', details: ['Fluctuating, "feast or famine" revenue cycles.', 'Isolation and loneliness as a business owner.', 'Lack of a dedicated marketing team.'] },
+            { id: 'pains', icon: '&#128148;', title: 'Pains', short: 'The acute discomforts driving them.', details: ['Wasted thousands on ineffective marketing/ads.', 'Exhaustion from cold calling and constant hustle.', 'Losing bids to less qualified but better-connected competitors.'] },
+            { id: 'fears', icon: '&#128123;', title: 'Fears', short: 'What holds them back or makes them nervous.', details: ['Fear of public speaking (the 60-second presentation).', 'Fear of rejection or not fitting into the group clique.', 'Fear of wasting 2 hours a week for zero return.'] },
+            { id: 'fantasies', icon: '&#128640;', title: 'Fantasies', short: 'Their ultimate dream scenario.', details: ['An army of salespeople working for them for free.', 'Having a waiting list of clients.', 'Doing business effortlessly with friends.'] }
+        ];
+
+        // 2. Role Checklists Data
+        const checklistsData = [
+            {
+                id: 'visitor-host',
+                role: 'Visitor Host',
+                icon: '&#128104;&#8205;&#128188;',
+                tasks: [
+                    "Arrive 30 minutes early. Setup the visitor table flawlessly.",
+                    "Stand by the door. Greet every visitor with a smile and a firm handshake.",
+                    "Provide a legible name badge. Ensure their category is open.",
+                    "Introduce the visitor immediately to a member in a complementary profession (Power Team). Do NOT leave them alone.",
+                    "Ensure they are seated next to their sponsor or a friendly veteran member.",
+                    "Conduct the Visitor Orientation at the end of the meeting following the official script.",
+                    "Send a personalized 'Thank You for Visiting' email within 24 hours."
+                ]
+            },
+            {
+                id: 'sponsor',
+                role: 'The Inviter (Sponsor)',
+                icon: '&#129309;',
+                tasks: [
+                    "Brief the visitor beforehand: dress code, bringing business cards, and preparing a 60-second intro.",
+                    "Meet them in the parking lot or exactly at the door upon arrival.",
+                    "Introduce them specifically to the President and the Membership Committee.",
+                    "Sit next to them during the meeting. Explain the agenda as it happens (e.g., 'Now we pass referrals').",
+                    "Accompany them to the Visitor Orientation. Be supportive, not pushy.",
+                    "Call them 48 hours later to answer questions and encourage application submission."
+                ]
+            },
+            {
+                id: 'president',
+                role: 'Chapter President',
+                icon: '&#128113;&#8205;&#9877;&#65039;',
+                tasks: [
+                    "Personally welcome visitors from the podium at the start of the meeting.",
+                    "Maintain strict time management. A meeting that runs over signals disrespect for the visitor's time.",
+                    "Ensure the energy in the room remains high and positive.",
+                    "When visitors give their 60-second presentation, ensure the room is completely silent and attentive.",
+                    "Provide a strong, compelling 'Why BNI' closing statement before breaking for orientation."
+                ]
+            },
+            {
+                id: 'members',
+                role: 'General Members',
+                icon: '&#128101;',
+                tasks: [
+                    "Rule of thumb: Talk to people you DON'T know during open networking. Avoid clustering with friends.",
+                    "Actively listen during the visitor's 60-second pitch. Take notes.",
+                    "If you have a referral for a visitor, pass it during the 'I have' segment. This proves the system works immediately.",
+                    "Be professional, put away phones during the meeting.",
+                    "Smile and nod encouragingly when visitors are speaking."
+                ]
+            }
+        ];
+
+
+        // --- INITIALIZATION & RENDERING ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderNDPPFF();
+            renderChecklists();
+            renderChart();
+        });
+
+        // 1. Render NDPPFF Grid
+        function renderNDPPFF() {
+            const grid = document.getElementById('ndppff-grid');
+            
+            ndppffData.forEach((item, index) => {
+                const cardHtml = `
+                    <div class="perspective-1000 h-64 w-full cursor-pointer group" onclick="toggleCard(this)">
+                        <div class="relative w-full h-full transform-style-3d duration-500 rounded-xl shadow-sm border border-slate-200 group-hover:shadow-md">
+                            <!-- Front -->
+                            <div class="absolute w-full h-full backface-hidden bg-white p-6 flex flex-col items-center justify-center text-center rounded-xl">
+                                <span class="text-5xl mb-4 block">${item.icon}</span>
+                                <h3 class="text-2xl font-bold text-slate-800 mb-2">${item.title}</h3>
+                                <p class="text-sm text-slate-500">${item.short}</p>
+                                <span class="mt-4 text-xs font-semibold text-bni-red uppercase tracking-wider">Click to Flip &#8635;</span>
+                            </div>
+                            <!-- Back -->
+                            <div class="absolute w-full h-full backface-hidden rotate-y-180 bg-bni-dark text-white p-6 rounded-xl flex flex-col justify-center">
+                                <h3 class="text-xl font-bold text-white mb-4 border-b border-gray-600 pb-2">${item.title} Analysis</h3>
+                                <ul class="text-sm space-y-2 text-gray-300 list-disc pl-4 text-left">
+                                    ${item.details.map(detail => `<li>${detail}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        }
+
+        // Handle Card Flip
+        window.toggleCard = function(element) {
+            const innerCard = element.querySelector('.transform-style-3d');
+            if (innerCard.classList.contains('rotate-y-180')) {
+                innerCard.classList.remove('rotate-y-180');
+            } else {
+                // Reset all other cards
+                document.querySelectorAll('.transform-style-3d').forEach(el => el.classList.remove('rotate-y-180'));
+                // Flip this one
+                innerCard.classList.add('rotate-y-180');
+            }
+        };
+
+        // 2. Render Checklists (Tabs)
+        function renderChecklists() {
+            const nav = document.getElementById('tabs-nav');
+            const content = document.getElementById('tabs-content');
+
+            checklistsData.forEach((tab, index) => {
+                const isActive = index === 0;
+                
+                // Render Nav Button
+                const btn = document.createElement('button');
+                btn.className = `text-left px-5 py-4 rounded-lg font-semibold transition-all duration-200 border-l-4 ${isActive ? 'bg-white text-bni-red border-bni-red shadow-sm' : 'text-slate-500 border-transparent hover:bg-slate-100 hover:text-slate-800'}`;
+                btn.innerHTML = `<span class="mr-2">${tab.icon}</span> ${tab.role}`;
+                btn.onclick = () => switchTab(index, btn);
+                nav.appendChild(btn);
+
+                // Render Content Pane
+                const pane = document.createElement('div');
+                pane.id = `tab-pane-${index}`;
+                pane.className = `tab-content ${isActive ? 'active' : ''}`;
+                
+                const taskList = tab.tasks.map(task => `
+                    <li class="flex items-start bg-slate-50 p-3 rounded-md border border-slate-100 mb-3">
+                        <input type="checkbox" class="mt-1 mr-3 w-4 h-4 text-bni-red rounded border-slate-300 focus:ring-bni-red cursor-pointer">
+                        <span class="text-slate-700">${task}</span>
+                    </li>
+                `).join('');
+
+                pane.innerHTML = `
+                    <h3 class="text-2xl font-bold text-slate-800 mb-2 flex items-center">
+                        <span class="mr-3 text-3xl">${tab.icon}</span> ${tab.role} Responsibilities
+                    </h3>
+                    <p class="text-slate-500 text-sm mb-6 pb-4 border-b border-slate-100">Actionable steps to ensure a flawless visitor experience.</p>
+                    <ul class="space-y-1">
+                        ${taskList}
+                    </ul>
+                `;
+                content.appendChild(pane);
+            });
+        }
+
+        // Handle Tab Switching
+        function switchTab(activeIndex, btnElement) {
+            // Update nav styles
+            const navButtons = document.getElementById('tabs-nav').children;
+            Array.from(navButtons).forEach((btn, index) => {
+                if (index === activeIndex) {
+                    btn.className = 'text-left px-5 py-4 rounded-lg font-semibold transition-all duration-200 border-l-4 bg-white text-bni-red border-bni-red shadow-sm';
+                } else {
+                    btn.className = 'text-left px-5 py-4 rounded-lg font-semibold transition-all duration-200 border-l-4 text-slate-500 border-transparent hover:bg-slate-100 hover:text-slate-800';
+                }
+            });
+
+            // Update content visibility
+            const panes = document.getElementById('tabs-content').children;
+            Array.from(panes).forEach((pane, index) => {
+                if (index === activeIndex) {
+                    pane.classList.add('active');
+                } else {
+                    pane.classList.remove('active');
+                }
+            });
+        }
+
+        // 3. Render Chart.js (Visitor Journey)
+        function renderChart() {
+            const ctx = document.getElementById('journeyChart').getContext('2d');
+            
+            // Data representation of emotional/engagement level
+            const labels = ['Pre-Meeting', 'Arrival & Welcome', 'Open Networking', 'Meeting Start', 'Member Presentations', 'Feature Presentation', 'Visitor Orientation', 'Post-Meeting Follow-up'];
+            
+            const standardExperience = [30, 40, 30, 50, 40, 50, 30, 20]; // Often drops if left alone or bored
+            const elevatedExperience = [40, 75, 85, 80, 70, 85, 95, 80]; // Engineered highs
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Elevated Experience (Designed)',
+                            data: elevatedExperience,
+                            borderColor: '#CF2030', // BNI Red
+                            backgroundColor: 'rgba(207, 32, 48, 0.1)',
+                            borderWidth: 3,
+                            pointBackgroundColor: '#CF2030',
+                            pointRadius: 5,
+                            pointHoverRadius: 8,
+                            fill: true,
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Standard Experience (Unplanned)',
+                            data: standardExperience,
+                            borderColor: '#94a3b8', // Slate 400
+                            backgroundColor: 'transparent',
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            pointBackgroundColor: '#94a3b8',
+                            pointRadius: 4,
+                            fill: false,
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // Critical for CSS container control
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: { family: "'Inter', sans-serif", size: 13 },
+                                usePointStyle: true,
+                                padding: 20
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(30, 41, 59, 0.9)',
+                            titleFont: { size: 14, family: "'Inter', sans-serif" },
+                            bodyFont: { size: 13, family: "'Inter', sans-serif" },
+                            padding: 12,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: function(context) {
+                                    return ` Engagement Score: ${context.parsed.y}/100`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Engagement / Emotional High',
+                                font: { size: 12, weight: 'bold' },
+                                color: '#64748b'
+                            },
+                            grid: {
+                                color: '#f1f5f9'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                maxRotation: 45,
+                                minRotation: 45,
+                                font: { size: 11 }
+                            },
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
